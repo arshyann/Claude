@@ -1,0 +1,69 @@
+:root{--fg:#d8d6c4;--dim:#8d8f7c;--acc:#c9a44a;--bad:#c4523a;--panel:rgba(14,17,13,.82);--line:#4a5040}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b0d0a;color:var(--fg);font:14px/1.45 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hidden{display:none!important}
+#loading{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#232a1d,#080a07);text-align:center;padding:20px}
+h1{letter-spacing:.28em;font-weight:700;font-size:clamp(24px,5vw,52px);color:var(--fg)}
+h2{letter-spacing:.18em;font-size:18px;color:var(--acc);margin-bottom:10px;text-transform:uppercase}
+.bar{width:min(420px,80vw);height:6px;background:#1d2118;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+#screen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:flex-start;padding:max(16px,env(safe-area-inset-top)) max(16px,4vw);pointer-events:none}
+#screen:empty{display:none}
+.panel{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);padding:22px;width:min(440px,100%);max-height:100%;overflow:auto;touch-action:pan-y;backdrop-filter:blur(6px);animation:in .25s ease-out}
+.panel h1{font-size:30px;margin-bottom:16px}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+button,select,input{font:inherit;color:var(--fg);background:#1b2016;border:1px solid var(--line);padding:9px 14px;border-radius:2px}
+button{cursor:pointer;text-transform:uppercase;letter-spacing:.12em}
+button:hover:not(:disabled){border-color:var(--acc);background:#262c1d}
+button:disabled{opacity:.4;cursor:default}
+.menu button{display:block;width:100%;text-align:left;margin:6px 0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:7px 0;flex-wrap:wrap}
+.row input[type=range]{flex:1;min-width:130px;padding:0}
+.row input[type=text]{flex:1;min-width:0;user-select:text;-webkit-user-select:text}
+.slot{border:1px solid var(--line);padding:7px 10px;margin:5px 0;display:flex;justify-content:space-between}
+.note{color:var(--dim);font-size:13px;margin:10px 0}
+.err{color:var(--bad);min-height:1.4em;margin:8px 0}
+code{user-select:text;-webkit-user-select:text;font-size:17px;color:var(--acc)}
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none;text-shadow:0 1px 2px #000}
+.box{position:absolute;background:var(--panel);border:1px solid var(--line);padding:8px 12px}
+#stat{left:12px;bottom:12px;min-width:220px}
+#gun{right:12px;bottom:12px;min-width:170px;text-align:right}
+#squad{left:12px;top:12px;font-size:13px;min-width:200px}
+#compass{left:50%;top:10px;transform:translateX(-50%);letter-spacing:.14em;text-align:center}
+#info{right:12px;top:12px;text-align:right;font-size:12px;max-width:260px}
+.meter{height:7px;background:#111;border:1px solid var(--line);margin:3px 0}
+.meter i{display:block;height:100%;background:var(--acc);width:100%}
+#cross,#aimdot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#cross{width:30px;height:30px;border:1px solid rgba(220,225,190,.55);border-radius:50%}
+#cross:after{content:"";position:absolute;left:13px;top:13px;width:2px;height:2px;background:var(--fg)}
+#aimdot{width:16px;height:16px;border:2px solid var(--acc);border-radius:50%}
+#hit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:40px;color:#fff;opacity:0}
+#hurt{position:absolute;inset:0;box-shadow:inset 0 0 140px 40px #a1200f;opacity:0}
+#msg{position:absolute;left:50%;top:22%;transform:translateX(-50%);text-align:center;font-size:18px;color:var(--acc);width:90%}
+#respawn{position:absolute;left:50%;top:60%;transform:translateX(-50%);pointer-events:auto}
+#sight{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 0 36vmin,rgba(0,0,0,.96) 39vmin)}
+#sight svg{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);stroke:#111;stroke-width:.4;fill:#111}
+#menubtn{position:absolute;right:12px;top:110px;pointer-events:auto;font-size:11px}
+#touch{position:fixed;inset:0;z-index:11;pointer-events:none}
+.stick{position:absolute;bottom:90px;width:130px;height:130px;border-radius:50%;border:1px solid var(--line);background:rgba(20,24,16,.35);pointer-events:auto;touch-action:none}
+.stick i{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(201,164,74,.55)}
+#sL{left:24px}#sR{right:24px}
+#touch button{position:absolute;pointer-events:auto;touch-action:none;width:66px;height:46px;padding:0;font-size:11px;background:var(--panel)}
+#bFire{right:170px;bottom:100px;height:66px!important;border-color:var(--bad)!important}
+#bBrake{left:170px;bottom:100px}
+#bZoom{right:170px;bottom:176px}
+#bCam{right:24px;bottom:232px}
+#bReload{right:98px;bottom:232px}
+body.swap #sL{left:auto;right:24px}body.swap #sR{right:auto;left:24px}
+body.swap #bFire,body.swap #bZoom{right:auto;left:170px}body.swap #bBrake{left:auto;right:170px}
+body.swap #bCam{right:auto;left:24px}body.swap #bReload{right:auto;left:98px}
+body.touch #stat,body.touch #gun{bottom:auto;top:12px;font-size:11px;min-width:0;padding:5px 8px}
+body.touch #stat{left:12px}body.touch #gun{right:12px}
+body.touch #squad{top:110px;font-size:11px;min-width:0}
+body.touch #compass{top:auto;bottom:6px}
+body.touch #info{display:none}
+@media (orientation:portrait){body.touch .stick{bottom:40px;width:120px;height:120px}body.touch #sL{left:12px}body.touch #sR{right:12px}body.touch #bFire,body.touch #bZoom{right:24px}body.touch #bFire{bottom:290px}body.touch #bZoom{bottom:366px}body.touch #bBrake{left:24px;bottom:290px}}
+body.touch #menubtn{left:50%;right:auto;top:8px;transform:translateX(-50%)}
+body.touch #squad{left:50%;top:52px;transform:translateX(-50%)}
+@media (orientation:portrait){body.touch #menubtn{top:110px}body.touch #squad{top:154px}}

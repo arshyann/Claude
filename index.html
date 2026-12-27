@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Steel Dominion</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" class="hidden"></div>
+<div id="touch" class="hidden"></div>
+<div id="screen"></div>
+<div id="loading">
+  <h1>STEEL DOMINION</h1>
+  <div class="bar"><i id="loadbar"></i></div>
+  <p id="loadtext">Downloading engine…</p>
+</div>
+<script>
+  // Module download or startup errors are shown instead of a silent hang.
+  addEventListener('error', e => { const t = document.getElementById('loadtext'); if (t) t.textContent = 'Failed to start: ' + (e.message || 'a file could not be downloaded'); }, true);
+  addEventListener('unhandledrejection', e => { const t = document.getElementById('loadtext'); if (t) t.textContent = 'Failed to start: ' + e.reason; });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
