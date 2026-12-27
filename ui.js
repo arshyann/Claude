@@ -4,6 +4,16 @@ import { DRILLS } from './map.js';
 import { MAX_HP } from './physics.js';
 
 const $ = sel => document.querySelector(sel);
+
+// Fullscreen and landscape lock must be requested from a tap. Browsers that refuse are ignored.
+async function goFullscreen() {
+  const root = document.documentElement;
+  try {
+    if (!document.fullscreenElement) await (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root, { navigationUI: 'hide' });
+  } catch { /* not supported */ }
+  try { await screen.orientation?.lock?.('landscape'); } catch { /* not supported */ }
+}
+const PLAY_BUTTONS = ['Practice mode', 'Create room', 'Join room', 'Ready', 'Start match', 'Resume'];
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? (e[k] = v) : k === 'class' ? (e.className = v) : e.setAttribute(k, v);
@@ -24,7 +34,7 @@ export class UI {
   }
   hide() { $('#screen').replaceChildren(); }
   get open() { return $('#screen').childElementCount > 0; }
-  button(text, fn, attrs = {}) { return el('button', { ...attrs, onclick: () => { this.hooks.click(); fn(); } }, text); }
+  button(text, fn, attrs = {}) { return el('button', { ...attrs, onclick: () => { if (PLAY_BUTTONS.includes(text)) goFullscreen(); this.hooks.click(); fn(); } }, text); }
 
   mainMenu(note = '') {
     this.showHud(false);
@@ -142,6 +152,7 @@ export class UI {
   }
 
   showHud(on) {
+    document.body.classList.toggle('playing', on);
     $('#hud').classList.toggle('hidden', !on);
     $('#touch').classList.toggle('hidden', !on || !document.body.classList.contains('touch'));
   }
