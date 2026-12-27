@@ -67,3 +67,5 @@ body.touch #info{display:none}
 body.touch #menubtn{left:50%;right:auto;top:8px;transform:translateX(-50%)}
 body.touch #squad{left:50%;top:52px;transform:translateX(-50%)}
 @media (orientation:portrait){body.touch #menubtn{top:110px}body.touch #squad{top:154px}}
+#rotate{display:none;position:fixed;inset:0;z-index:25;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b0d0a;color:var(--acc);font-size:20px}
+@media (orientation:portrait){body.touch.playing #rotate{display:flex}}
